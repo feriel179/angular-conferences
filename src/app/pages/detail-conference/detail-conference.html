@@ -1,0 +1,113 @@
+
+<div class="container my-5">
+
+  @if (conference) {
+
+    <div class="card border-0 shadow-sm overflow-hidden">
+
+      <div class="row g-0">
+
+        <!-- Image -->
+        <div class="col-md-5">
+          <img
+            [src]="conference.picture"
+            [alt]="conference.title"
+            class="img-fluid w-100 h-100"
+            style="object-fit: cover; min-height: 280px;">
+        </div>
+
+        <!-- Informations -->
+        <div class="col-md-7">
+
+          <div class="card-body p-4">
+
+            <h2 class="fw-bold mb-4"
+                style="color: #102B50;">
+              {{ conference.title }}
+            </h2>
+
+            <p>
+              <strong>Description :</strong>
+              {{ conference.description }}
+            </p>
+
+            <p>
+              <strong>Date :</strong>
+              {{ conference.date }}
+            </p>
+
+            <p>
+              <strong>Adresse :</strong>
+              {{ conference.address }}
+            </p>
+
+            <p>
+              <strong>Places maximales :</strong>
+              {{ conference.nbr_Max }}
+            </p>
+
+            <p>
+              <strong>Participants :</strong>
+              {{ conference.nbr_Participation }}
+            </p>
+
+            <p class="fw-bold"
+               style="color: #102B50;">
+              Places disponibles :
+              {{ conference.nbr_Max - conference.nbr_Participation }}
+            </p>
+
+            <!-- Organisateurs -->
+            <h5 class="mt-4">Organisée par :</h5>
+
+            @for (organizer of conference.organizers; track organizer.id) {
+              <span class="badge me-2 mb-2"
+                    style="background-color: #244B7A;">
+                {{ organizer.name }}
+              </span>
+            } @empty {
+              <p class="text-muted">
+                Aucun organisateur
+              </p>
+            }
+
+            <!-- Actions -->
+            <div class="mt-4">
+
+              <button
+                type="button"
+                class="btn text-white me-2"
+                style="background-color: #102B50;"
+                [disabled]="conference.nbr_Participation >= conference.nbr_Max"
+                (click)="participate()">
+                Participer
+              </button>
+
+              <a routerLink="/list"
+                 class="btn btn-outline-secondary">
+                Retour à la liste
+              </a>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  } @else {
+
+    <div class="alert alert-warning text-center">
+      Conférence introuvable.
+    </div>
+
+    <div class="text-center">
+      <a routerLink="/list" class="btn btn-primary">
+        Retour à la liste
+      </a>
+    </div>
+
+  }
+
+</div>

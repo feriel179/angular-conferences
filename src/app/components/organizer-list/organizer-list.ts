@@ -1,6 +1,7 @@
 
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Organizer } from '../../models/organizers';
+import { ConferenceService } from '../../services/conference';
 
 @Component({
   selector: 'app-organizer-list',
@@ -8,29 +9,14 @@ import { Organizer } from '../../models/organizers';
   templateUrl: './organizer-list.html',
   styleUrl: './organizer-list.css'
 })
-export class OrganizerList {
+export class OrganizerList implements OnInit {
 
-  organizers: Organizer[] = [
-    {
-      id: 1,
-      name: 'Fériel Souissi',
-      email: 'feriel@example.com',
-      picture: 'https://i.pravatar.cc/300?img=47',
-      university: 'ESPRIT - Étudiante'
-    },
-    {
-      id: 2,
-      name: 'Étudiant 2',
-      email: 'etudiant2@example.com',
-      picture: 'https://i.pravatar.cc/300?img=12',
-      university: 'ESPRIT - Étudiant'
-    },
-    {
-      id: 3,
-      name: 'Étudiant 3',
-      email: 'etudiant3@example.com',
-      picture: 'https://i.pravatar.cc/300?img=44',
-      university: 'ESPRIT - Étudiant'
-    }
-  ];
+  organizers: Organizer[] = [];
+
+  constructor(private conferenceService: ConferenceService) {}
+
+  ngOnInit(): void {
+    this.organizers =
+      this.conferenceService.getOrganizers();
+  }
 }

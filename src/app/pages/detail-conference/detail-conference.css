@@ -1,0 +1,12 @@
+
+.card {
+  border-radius: 14px;
+}
+
+.card img {
+  object-fit: cover;
+}
+
+.btn {
+  border-radius: 8px;
+}
